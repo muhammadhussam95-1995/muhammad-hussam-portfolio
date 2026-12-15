@@ -254,125 +254,38 @@
 
     .fact strong { font-size: 14px; }
 
-    /* Projects */
+    /* Projects (Text-focused, no visuals) */
 
     .projects {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
-      gap: 30px 22px;
+      gap: 18px;
     }
 
-    .project-visual {
-      min-height: 290px;
-      padding: 25px;
+    .project {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 22px;
+      padding: 28px;
+      background: white;
+      border: 1px solid var(--line);
       border-radius: var(--radius);
-      background: #e8e7ff;
+    }
+
+    .project-top {
       display: flex;
       align-items: center;
-      justify-content: center;
-      position: relative;
-      overflow: hidden;
-    }
-
-    .project:nth-child(2) .project-visual { background: #f2e8df; }
-    .project:nth-child(3) .project-visual { background: #e4eee8; }
-    .project:nth-child(4) .project-visual { background: #e9e9e7; }
-
-    .visual-label {
-      position: absolute;
-      top: 20px;
-      left: 22px;
-      color: #666;
-      font: 11px "DM Mono", monospace;
-      text-transform: uppercase;
-    }
-
-    .mock-window {
-      width: 100%;
-      max-width: 430px;
-      min-height: 205px;
-      padding: 14px;
-      background: rgba(255,255,255,.9);
-      border: 1px solid rgba(0,0,0,.08);
-      border-radius: 13px;
-      box-shadow: 0 24px 55px rgba(0,0,0,.12);
-      transform: rotate(-2deg);
-    }
-
-    .project:nth-child(even) .mock-window {
-      transform: rotate(2deg);
-    }
-
-    .mock-top {
-      display: flex;
-      gap: 4px;
-      padding-bottom: 12px;
-      border-bottom: 1px solid #eee;
-    }
-
-    .mock-top i {
-      width: 6px;
-      height: 6px;
-      background: #d6d6d1;
-      border-radius: 50%;
-    }
-
-    .mock-body {
-      display: grid;
-      grid-template-columns: 1fr 1.3fr;
-      gap: 10px;
-      padding-top: 13px;
-    }
-
-    .mock-side {
-      min-height: 130px;
-      padding: 10px;
-      background: #f2f2ef;
-      border-radius: 7px;
-    }
-
-    .mock-line {
-      height: 6px;
-      margin-bottom: 8px;
-      background: #deded9;
-      border-radius: 8px;
-    }
-
-    .mock-line.short { width: 55%; }
-
-    .mock-panel {
-      display: grid;
-      grid-template-columns: repeat(2,1fr);
-      gap: 8px;
-    }
-
-    .mock-tile {
-      min-height: 58px;
-      background: #f4f3ff;
-      border: 1px solid #e7e5ff;
-      border-radius: 7px;
-    }
-
-    .mock-tile:nth-child(2) { background: #f6eee8; }
-    .mock-tile:nth-child(3) { background: #eaf2ed; }
-    .mock-tile:nth-child(4) { background: #f3f3f0; }
-
-    .project-info {
-      display: flex;
       justify-content: space-between;
-      gap: 18px;
-      padding: 20px 2px 0;
+      gap: 12px;
+      margin-bottom: 14px;
     }
 
-    .project-info h3 {
-      margin-bottom: 6px;
-      font: 700 21px "Manrope", sans-serif;
-    }
-
-    .project-info p {
-      max-width: 430px;
-      color: var(--muted);
-      font-size: 13px;
+    .project-domain {
+      color: var(--accent);
+      font: 500 11px "DM Mono", monospace;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
     }
 
     .project-number {
@@ -380,20 +293,48 @@
       font: 12px "DM Mono", monospace;
     }
 
+    .project h3 {
+      margin-bottom: 10px;
+      font: 700 22px "Manrope", sans-serif;
+      letter-spacing: -0.6px;
+    }
+
+    .project p {
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.75;
+    }
+
     .tags {
       display: flex;
       flex-wrap: wrap;
       gap: 7px;
-      margin-top: 14px;
+      margin-top: 18px;
     }
 
     .tag {
       padding: 6px 10px;
       border: 1px solid var(--line);
       border-radius: 999px;
-      background: white;
+      background: var(--bg);
       color: #555;
       font-size: 11px;
+    }
+
+    .project-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink);
+      padding-top: 14px;
+      border-top: 1px solid var(--line);
+      transition: color 0.2s;
+    }
+
+    .project-link:hover {
+      color: var(--accent);
     }
 
     /* Process */
@@ -582,7 +523,7 @@
 
       .section { padding: 60px 0; }
       .projects { grid-template-columns: 1fr; }
-      .project-visual { min-height: 250px; }
+      .project { padding: 22px; }
       .process-grid { grid-template-columns: 1fr 1fr; }
       .process-card { padding: 17px; min-height: 160px; }
       .contact-panel { padding: 30px; }
@@ -635,7 +576,7 @@
 
       <div class="hero-actions">
         <a class="button primary" href="#work">Explore My Work ↗</a>
-        <a class="button secondary" href="https://wa.me/201002646144" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+        <a class="button secondary" href="https://www.behance.net/MohammadHossam95" target="_blank" rel="noopener noreferrer">Behance ↗</a>
       </div>
     </div>
 
@@ -709,145 +650,79 @@
         </div>
 
         <p class="section-intro">
-          A selection of product design work and concept projects.
-          Detailed case studies and final screens can be added
-          as each project is prepared for presentation.
+          An overview of the products and workflows I've worked on.
+          To view full case studies and visual screens, visit my Behance profile.
         </p>
       </div>
 
       <div class="projects">
 
         <article class="project reveal">
-          <div class="project-visual">
-            <span class="visual-label">01 — B2B SaaS / Booking</span>
-            <div class="mock-window">
-              <div class="mock-top"><i></i><i></i><i></i></div>
-              <div class="mock-body">
-                <div class="mock-side">
-                  <div class="mock-line short"></div>
-                  <div class="mock-line"></div>
-                  <div class="mock-line short"></div>
-                  <div class="mock-line"></div>
-                </div>
-                <div class="mock-panel">
-                  <div class="mock-tile"></div><div class="mock-tile"></div>
-                  <div class="mock-tile"></div><div class="mock-tile"></div>
-                </div>
-              </div>
+          <div>
+            <div class="project-top">
+              <span class="project-domain">B2B SaaS / Booking</span>
+              <span class="project-number">01</span>
+            </div>
+            <h3>BookLNK</h3>
+            <p>B2B SaaS booking platform — designing business workflows across bookings, calendars, services, staff, resources, customers, and payments.</p>
+            <div class="tags">
+              <span class="tag">Product Design</span>
+              <span class="tag">B2B SaaS</span>
+              <span class="tag">Web & Mobile</span>
             </div>
           </div>
-
-          <div class="project-info">
-            <div>
-              <h3>BookLNK</h3>
-              <p>B2B SaaS booking platform — designing business workflows across bookings, calendars, services, staff, resources, customers, and payments.</p>
-              <div class="tags">
-                <span class="tag">Product Design</span>
-                <span class="tag">B2B SaaS</span>
-                <span class="tag">Web & Mobile</span>
-              </div>
-            </div>
-            <span class="project-number">01</span>
-          </div>
+          <a class="project-link" href="https://www.behance.net/MohammadHossam95" target="_blank" rel="noopener noreferrer">View on Behance ↗</a>
         </article>
 
         <article class="project reveal">
-          <div class="project-visual">
-            <span class="visual-label">02 — Home Services / Concept</span>
-            <div class="mock-window">
-              <div class="mock-top"><i></i><i></i><i></i></div>
-              <div class="mock-body">
-                <div class="mock-side">
-                  <div class="mock-line short"></div>
-                  <div class="mock-line"></div>
-                  <div class="mock-line"></div>
-                </div>
-                <div class="mock-panel">
-                  <div class="mock-tile"></div><div class="mock-tile"></div>
-                  <div class="mock-tile"></div><div class="mock-tile"></div>
-                </div>
-              </div>
+          <div>
+            <div class="project-top">
+              <span class="project-domain">Home Services / Concept</span>
+              <span class="project-number">02</span>
+            </div>
+            <h3>ClimaTech</h3>
+            <p>Home AC maintenance experience focused on service requests, technician follow-up, and appointment tracking.</p>
+            <div class="tags">
+              <span class="tag">UX Design</span>
+              <span class="tag">Service Flow</span>
+              <span class="tag">Mobile App</span>
             </div>
           </div>
-
-          <div class="project-info">
-            <div>
-              <h3>ClimaTech</h3>
-              <p>Home AC maintenance experience focused on service requests, technician follow-up, and appointment tracking.</p>
-              <div class="tags">
-                <span class="tag">UX Design</span>
-                <span class="tag">Service Flow</span>
-                <span class="tag">Mobile App</span>
-              </div>
-            </div>
-            <span class="project-number">02</span>
-          </div>
+          <a class="project-link" href="https://www.behance.net/MohammadHossam95" target="_blank" rel="noopener noreferrer">View on Behance ↗</a>
         </article>
 
         <article class="project reveal">
-          <div class="project-visual">
-            <span class="visual-label">03 — E-commerce / Concept</span>
-            <div class="mock-window">
-              <div class="mock-top"><i></i><i></i><i></i></div>
-              <div class="mock-body">
-                <div class="mock-side">
-                  <div class="mock-line short"></div>
-                  <div class="mock-line"></div>
-                  <div class="mock-line short"></div>
-                </div>
-                <div class="mock-panel">
-                  <div class="mock-tile"></div><div class="mock-tile"></div>
-                  <div class="mock-tile"></div><div class="mock-tile"></div>
-                </div>
-              </div>
+          <div>
+            <div class="project-top">
+              <span class="project-domain">E-commerce / Concept</span>
+              <span class="project-number">03</span>
+            </div>
+            <h3>Sweetcraft</h3>
+            <p>Custom cake ordering experience with cake size selection, order customization, and live order tracking.</p>
+            <div class="tags">
+              <span class="tag">E-commerce UX</span>
+              <span class="tag">Ordering Flow</span>
+              <span class="tag">Tracking</span>
             </div>
           </div>
-
-          <div class="project-info">
-            <div>
-              <h3>Sweetcraft</h3>
-              <p>Custom cake ordering experience with cake size selection, order customization, and live order tracking.</p>
-              <div class="tags">
-                <span class="tag">E-commerce UX</span>
-                <span class="tag">Ordering Flow</span>
-                <span class="tag">Tracking</span>
-              </div>
-            </div>
-            <span class="project-number">03</span>
-          </div>
+          <a class="project-link" href="https://www.behance.net/MohammadHossam95" target="_blank" rel="noopener noreferrer">View on Behance ↗</a>
         </article>
 
         <article class="project reveal">
-          <div class="project-visual">
-            <span class="visual-label">04 — Design Systems / Ongoing</span>
-            <div class="mock-window">
-              <div class="mock-top"><i></i><i></i><i></i></div>
-              <div class="mock-body">
-                <div class="mock-side">
-                  <div class="mock-line short"></div>
-                  <div class="mock-line"></div>
-                  <div class="mock-line short"></div>
-                </div>
-                <div class="mock-panel">
-                  <div class="mock-tile"></div><div class="mock-tile"></div>
-                  <div class="mock-tile"></div><div class="mock-tile"></div>
-                </div>
-              </div>
+          <div>
+            <div class="project-top">
+              <span class="project-domain">Design Systems / Ongoing</span>
+              <span class="project-number">04</span>
+            </div>
+            <h3>Design Systems & UI Patterns</h3>
+            <p>Reusable components, interface consistency, responsive patterns, and developer-ready design specifications.</p>
+            <div class="tags">
+              <span class="tag">UI Systems</span>
+              <span class="tag">Components</span>
+              <span class="tag">Handoff</span>
             </div>
           </div>
-
-          <div class="project-info">
-            <div>
-              <h3>Design Systems & UI Patterns</h3>
-              <p>Reusable components, interface consistency, responsive patterns, and developer-ready design specifications.</p>
-              <div class="tags">
-                <span class="tag">UI Systems</span>
-                <span class="tag">Components</span>
-                <span class="tag">Handoff</span>
-              </div>
-            </div>
-            <span class="project-number">04</span>
-          </div>
+          <a class="project-link" href="https://www.behance.net/MohammadHossam95" target="_blank" rel="noopener noreferrer">View on Behance ↗</a>
         </article>
 
       </div>
