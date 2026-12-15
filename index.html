@@ -34,13 +34,13 @@
 
     html {
       scroll-behavior: smooth;
-      scroll-padding-top: 90px;
+      scroll-padding-top: 96px;
     }
 
     body {
       background:
-        radial-gradient(circle at 85% 8%, rgba(67, 56, 202, 0.08), transparent 36%),
-        radial-gradient(circle at 12% 22%, rgba(15, 118, 110, 0.06), transparent 32%),
+        radial-gradient(circle at 85% 8%, rgba(67, 56, 202, 0.09), transparent 36%),
+        radial-gradient(circle at 12% 22%, rgba(15, 118, 110, 0.07), transparent 32%),
         var(--bg);
       color: var(--ink);
       font-family: "DM Sans", sans-serif;
@@ -55,48 +55,92 @@
       margin: auto;
     }
 
-    /* Navigation */
+    /* Vibrant Top Accent Strip + Navigation */
 
     .topbar {
       position: sticky;
       top: 0;
       z-index: 20;
-      background: rgba(250, 249, 245, 0.9);
+      background: rgba(255, 255, 255, 0.88);
       backdrop-filter: blur(18px);
       border-bottom: 1px solid var(--line);
+      box-shadow: 0 6px 24px rgba(20, 20, 24, 0.03);
+    }
+
+    .topbar::before {
+      content: "";
+      display: block;
+      height: 3px;
+      width: 100%;
+      background: linear-gradient(90deg, #4338ca 0%, #0d9488 52%, #d97706 100%);
     }
 
     .nav {
-      min-height: 76px;
+      min-height: 74px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 24px;
+      gap: 20px;
     }
 
     .logo {
-      font: 800 21px "Manrope", sans-serif;
-      letter-spacing: -0.6px;
+      font: 800 20px "Manrope", sans-serif;
+      letter-spacing: -0.5px;
       display: inline-flex;
       align-items: center;
-      gap: 2px;
+      gap: 8px;
+      padding: 6px 14px 6px 8px;
+      border-radius: 999px;
+      background: var(--bg);
+      border: 1px solid var(--line);
+      transition: transform 0.2s ease, border-color 0.2s ease;
     }
 
-    .logo span { color: var(--accent); }
+    .logo:hover {
+      transform: translateY(-1px);
+      border-color: rgba(67, 56, 202, 0.35);
+    }
+
+    .logo-badge {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #4338ca, #0d9488);
+      color: #ffffff;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0;
+    }
+
+    .logo span.dot-accent { color: var(--teal); }
 
     .nav-links {
       display: flex;
-      gap: 28px;
+      align-items: center;
+      gap: 6px;
+      padding: 5px;
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: 999px;
     }
 
     .nav-links a {
       color: var(--muted);
       font-size: 13px;
       font-weight: 600;
-      transition: color 0.2s ease;
+      padding: 7px 14px;
+      border-radius: 999px;
+      transition: color 0.2s ease, background-color 0.2s ease;
     }
 
-    .nav-links a:hover { color: var(--accent); }
+    .nav-links a:hover {
+      color: var(--accent);
+      background: var(--surface);
+      box-shadow: 0 2px 8px rgba(67, 56, 202, 0.08);
+    }
 
     .button {
       display: inline-flex;
@@ -113,16 +157,17 @@
 
     .button:hover {
       transform: translateY(-2px);
-      box-shadow: 0 10px 24px rgba(20, 20, 24, 0.08);
+      box-shadow: 0 10px 24px rgba(20, 20, 24, 0.1);
     }
 
     .primary {
-      background: var(--ink);
+      background: linear-gradient(135deg, #4338ca 0%, #4f46e5 100%);
       color: #ffffff;
+      box-shadow: 0 6px 18px rgba(67, 56, 202, 0.22);
     }
 
     .primary:hover {
-      background: var(--accent);
+      background: linear-gradient(135deg, #3730a3 0%, #0f766e 100%);
     }
 
     .secondary {
@@ -132,8 +177,8 @@
     }
 
     .secondary:hover {
-      border-color: var(--accent);
-      color: var(--accent);
+      border-color: var(--teal);
+      color: var(--teal);
     }
 
     .menu-toggle {
@@ -143,22 +188,25 @@
       border: 1px solid var(--line);
       border-radius: 50%;
       background: var(--surface);
+      color: var(--ink);
+      font-size: 16px;
       cursor: pointer;
     }
 
     /* Hero */
 
     .hero {
-      padding: 96px 0 80px;
+      padding: 88px 0 78px;
     }
 
     .eyebrow {
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      padding: 6px 12px;
+      padding: 6px 14px;
       border-radius: 999px;
-      background: var(--accent-soft);
+      background: linear-gradient(90deg, var(--accent-soft), var(--teal-soft));
+      border: 1px solid rgba(67, 56, 202, 0.14);
       color: var(--accent);
       font: 500 11px "DM Mono", monospace;
       letter-spacing: 1.1px;
@@ -186,8 +234,8 @@
       left: 0;
       right: 0;
       bottom: 4px;
-      height: 10px;
-      background: rgba(67, 56, 202, 0.16);
+      height: 11px;
+      background: linear-gradient(90deg, rgba(67, 56, 202, 0.18), rgba(13, 148, 136, 0.22));
       border-radius: 999px;
       z-index: -1;
     }
@@ -222,7 +270,7 @@
       align-items: center;
       gap: 10px;
       margin-top: 38px;
-      padding: 8px 14px;
+      padding: 8px 15px;
       background: var(--surface);
       border: 1px solid var(--line);
       border-radius: 999px;
@@ -236,7 +284,7 @@
       height: 8px;
       border-radius: 50%;
       background: #16a34a;
-      box-shadow: 0 0 0 4px rgba(22, 163, 74, 0.15);
+      box-shadow: 0 0 0 4px rgba(22, 163, 74, 0.16);
     }
 
     /* Sections */
@@ -611,6 +659,18 @@
 
     /* Responsive */
 
+    @media (max-width: 900px) {
+      .nav-links {
+        gap: 2px;
+        padding: 4px;
+      }
+
+      .nav-links a {
+        padding: 6px 10px;
+        font-size: 12px;
+      }
+    }
+
     @media (max-width: 800px) {
       .hero { padding: 72px 0 60px; }
       .hero-bottom, .section-head, .contact-panel {
@@ -631,15 +691,21 @@
       .nav-links {
         display: none;
         position: absolute;
-        top: 66px;
+        top: 69px;
         left: 16px;
         right: 16px;
-        padding: 20px;
+        padding: 16px;
         background: var(--surface);
         border: 1px solid var(--line);
-        border-radius: 16px;
+        border-radius: 18px;
         flex-direction: column;
-        gap: 16px;
+        align-items: stretch;
+        gap: 8px;
+        box-shadow: 0 14px 30px rgba(20, 20, 24, 0.08);
+      }
+
+      .nav-links a {
+        padding: 10px 14px;
       }
 
       .nav-links.open { display: flex; }
@@ -679,7 +745,10 @@
 
 <header class="topbar">
   <div class="shell nav">
-    <a class="logo" href="#home">MH<span>.</span></a>
+    <a class="logo" href="#home">
+      <span class="logo-badge">MH</span>
+      <span>Mohamed<span class="dot-accent">.</span></span>
+    </a>
 
     <button class="menu-toggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
 
