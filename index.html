@@ -1,451 +1,1001 @@
+
 <!DOCTYPE html>
-<html lang="en" dir="ltr">
+<html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Mohammad Hussam | UX & Product Portfolio</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f7f7f5">
+  <meta name="description" content="Mohamed Hussam — UI/UX Designer focused on Product Design, B2B SaaS, and web and mobile experiences.">
+  <title>Mohamed Hussam — UI/UX & Product Designer</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
   <style>
     :root {
-      --bg: #0b1120;
-      --surface: #111827;
-      --card: #162033;
-      --text: #f8fafc;
-      --muted: #94a3b8;
-      --accent: #38bdf8;
-      --whatsapp: #22c55e;
-      --behance: #2563eb;
-      --border: rgba(255, 255, 255, 0.09);
+      --bg: #f7f7f5;
+      --white: #fff;
+      --ink: #171717;
+      --muted: #70716f;
+      --line: #e7e7e2;
+      --accent: #5145d8;
+      --radius: 22px;
+      --max: 1160px;
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
 
     html {
       scroll-behavior: smooth;
+      scroll-padding-top: 90px;
     }
 
     body {
-      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      background: radial-gradient(circle at top right, rgba(56, 189, 248, 0.09), var(--bg) 55%);
-      color: var(--text);
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "DM Sans", sans-serif;
       line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
     }
 
-    /* Header */
-    header {
+    a { color: inherit; text-decoration: none; }
+
+    .shell {
+      width: min(var(--max), calc(100% - 48px));
+      margin: auto;
+    }
+
+    /* Navigation */
+
+    .topbar {
       position: sticky;
       top: 0;
-      z-index: 100;
-      background: rgba(11, 17, 32, 0.88);
-      backdrop-filter: blur(10px);
-      border-bottom: 1px solid var(--border);
+      z-index: 20;
+      background: rgba(247,247,245,.9);
+      backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--line);
     }
 
-    .nav-wrap {
-      max-width: 1020px;
-      margin: 0 auto;
-      padding: 15px 20px;
+    .nav {
+      min-height: 76px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 16px;
-      flex-wrap: wrap;
+      gap: 24px;
     }
 
-    .brand {
-      font-weight: 700;
-      font-size: 18px;
-      color: var(--text);
-      text-decoration: none;
-      letter-spacing: -0.2px;
+    .logo {
+      font: 800 20px "Manrope", sans-serif;
+      letter-spacing: -1px;
     }
 
-    .brand span {
-      color: var(--accent);
-    }
+    .logo span { color: var(--accent); }
 
-    nav {
+    .nav-links {
       display: flex;
-      gap: 22px;
-      flex-wrap: wrap;
+      gap: 30px;
     }
 
-    nav a {
+    .nav-links a {
       color: var(--muted);
-      text-decoration: none;
-      font-size: 14px;
-      font-weight: 500;
-      transition: color 0.2s ease;
-    }
-
-    nav a:hover {
-      color: var(--accent);
-    }
-
-    .container {
-      max-width: 1020px;
-      margin: 0 auto;
-      padding: 0 20px;
-    }
-
-    /* Hero */
-    .hero {
-      padding: 56px 0 36px;
-    }
-
-    .hero-box {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 24px;
-      padding: 36px 32px;
-      display: grid;
-      grid-template-columns: 1.4fr 0.8fr;
-      gap: 28px;
-      align-items: center;
-    }
-
-    .tag {
-      display: inline-block;
-      background: rgba(56, 189, 248, 0.14);
-      color: var(--accent);
-      padding: 5px 12px;
-      border-radius: 999px;
-      font-size: 12px;
+      font-size: 13px;
       font-weight: 600;
-      margin-bottom: 14px;
+      transition: .2s;
     }
 
-    h1 {
-      font-size: clamp(30px, 4.5vw, 44px);
-      line-height: 1.2;
-      margin-bottom: 12px;
-    }
+    .nav-links a:hover { color: var(--accent); }
 
-    .hero-desc {
-      color: var(--muted);
-      font-size: 16px;
-      margin-bottom: 24px;
-    }
-
-    .btns {
-      display: flex;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-
-    .btn {
+    .button {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      text-decoration: none;
-      padding: 11px 18px;
-      border-radius: 10px;
-      font-size: 14px;
-      font-weight: 600;
-      transition: 0.2s ease;
+      gap: 8px;
+      padding: 12px 20px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      transition: .2s;
+      cursor: pointer;
     }
 
-    .btn-main {
-      background: var(--accent);
-      color: #06101e;
+    .button:hover { transform: translateY(-2px); }
+
+    .primary {
+      background: var(--ink);
+      color: white;
     }
 
-    .btn-main:hover {
-      background: #7dd3fc;
+    .secondary {
+      background: white;
+      border: 1px solid var(--line);
     }
 
-    .btn-wa {
-      background: var(--whatsapp);
-      color: #052e16;
+    .menu-toggle {
+      display: none;
+      width: 42px;
+      height: 42px;
+      border: 1px solid var(--line);
+      border-radius: 50%;
+      background: white;
+      cursor: pointer;
     }
 
-    .btn-wa:hover {
-      background: #4ade80;
+    /* Hero */
+
+    .hero {
+      padding: 105px 0 85px;
     }
 
-    .btn-be {
-      background: var(--behance);
-      color: #ffffff;
-    }
-
-    .btn-be:hover {
-      background: #3b82f6;
-    }
-
-    .btn-outline {
-      color: var(--text);
-      border: 1px solid var(--border);
-      background: rgba(255, 255, 255, 0.02);
-    }
-
-    .btn-outline:hover {
-      border-color: var(--accent);
+    .eyebrow {
       color: var(--accent);
+      font: 500 11px "DM Mono", monospace;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
     }
 
-    .avatar-wrap {
+    h1 {
+      max-width: 950px;
+      margin: 25px 0;
+      font: 700 clamp(48px, 8vw, 94px)/1.04 "Manrope", sans-serif;
+      letter-spacing: -5px;
+    }
+
+    h1 span { color: var(--accent); }
+
+    .hero-bottom {
       display: flex;
-      justify-content: center;
+      justify-content: space-between;
+      align-items: end;
+      gap: 40px;
     }
 
-    .avatar-img {
-      width: 240px;
-      height: 280px;
-      object-fit: cover;
-      object-position: top center;
-      border-radius: 20px;
-      border: 1px solid var(--border);
-      background: var(--surface);
+    .hero-copy {
+      max-width: 570px;
+      color: var(--muted);
+      font-size: 17px;
+      line-height: 1.8;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .availability {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 40px;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #4caa78;
     }
 
     /* Sections */
-    section.block {
-      padding: 28px 0;
+
+    .section {
+      padding: 85px 0;
+      border-top: 1px solid var(--line);
     }
 
-    .section-title {
-      font-size: 24px;
-      margin-bottom: 16px;
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: end;
+      gap: 30px;
+      margin-bottom: 38px;
     }
 
-    .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 24px;
-    }
-
-    .about-text {
+    .section-kicker {
       color: var(--muted);
-      font-size: 15.5px;
-      margin-bottom: 18px;
+      font: 500 11px "DM Mono", monospace;
+      letter-spacing: 1px;
+      text-transform: uppercase;
     }
 
-    .info-grid {
+    h2 {
+      margin-top: 10px;
+      font: 700 clamp(34px, 5vw, 54px)/1.15 "Manrope", sans-serif;
+      letter-spacing: -2.5px;
+    }
+
+    .section-intro {
+      max-width: 390px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    /* About */
+
+    .about-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-      gap: 14px;
+      grid-template-columns: 1.15fr .85fr;
+      gap: 65px;
     }
 
-    .info-item {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 14px 16px;
+    .about-lead {
+      margin-bottom: 20px;
+      font: 600 clamp(23px, 3vw, 34px)/1.45 "Manrope", sans-serif;
     }
 
-    .info-label {
+    .about-copy {
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+
+    .facts {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      align-content: start;
+    }
+
+    .fact {
+      padding: 19px;
+      background: white;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+    }
+
+    .fact small {
       display: block;
-      font-size: 12px;
-      color: var(--muted);
-      margin-bottom: 4px;
-    }
-
-    .info-value {
-      font-weight: 600;
-      font-size: 14.5px;
-    }
-
-    .cards-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
-      gap: 18px;
-    }
-
-    .cards-grid h3 {
-      font-size: 18px;
-      color: var(--accent);
       margin-bottom: 8px;
-    }
-
-    .cards-grid p {
       color: var(--muted);
-      font-size: 15px;
+      font: 11px "DM Mono", monospace;
+      text-transform: uppercase;
     }
 
-    .behance-card {
+    .fact strong { font-size: 14px; }
+
+    /* Projects */
+
+    .projects {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 30px 22px;
+    }
+
+    .project-visual {
+      min-height: 290px;
+      padding: 25px;
+      border-radius: var(--radius);
+      background: #e8e7ff;
       display: flex;
       align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .project:nth-child(2) .project-visual { background: #f2e8df; }
+    .project:nth-child(3) .project-visual { background: #e4eee8; }
+    .project:nth-child(4) .project-visual { background: #e9e9e7; }
+
+    .visual-label {
+      position: absolute;
+      top: 20px;
+      left: 22px;
+      color: #666;
+      font: 11px "DM Mono", monospace;
+      text-transform: uppercase;
+    }
+
+    .mock-window {
+      width: 100%;
+      max-width: 430px;
+      min-height: 205px;
+      padding: 14px;
+      background: rgba(255,255,255,.9);
+      border: 1px solid rgba(0,0,0,.08);
+      border-radius: 13px;
+      box-shadow: 0 24px 55px rgba(0,0,0,.12);
+      transform: rotate(-2deg);
+    }
+
+    .project:nth-child(even) .mock-window {
+      transform: rotate(2deg);
+    }
+
+    .mock-top {
+      display: flex;
+      gap: 4px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid #eee;
+    }
+
+    .mock-top i {
+      width: 6px;
+      height: 6px;
+      background: #d6d6d1;
+      border-radius: 50%;
+    }
+
+    .mock-body {
+      display: grid;
+      grid-template-columns: 1fr 1.3fr;
+      gap: 10px;
+      padding-top: 13px;
+    }
+
+    .mock-side {
+      min-height: 130px;
+      padding: 10px;
+      background: #f2f2ef;
+      border-radius: 7px;
+    }
+
+    .mock-line {
+      height: 6px;
+      margin-bottom: 8px;
+      background: #deded9;
+      border-radius: 8px;
+    }
+
+    .mock-line.short { width: 55%; }
+
+    .mock-panel {
+      display: grid;
+      grid-template-columns: repeat(2,1fr);
+      gap: 8px;
+    }
+
+    .mock-tile {
+      min-height: 58px;
+      background: #f4f3ff;
+      border: 1px solid #e7e5ff;
+      border-radius: 7px;
+    }
+
+    .mock-tile:nth-child(2) { background: #f6eee8; }
+    .mock-tile:nth-child(3) { background: #eaf2ed; }
+    .mock-tile:nth-child(4) { background: #f3f3f0; }
+
+    .project-info {
+      display: flex;
       justify-content: space-between;
-      gap: 20px;
-      flex-wrap: wrap;
+      gap: 18px;
+      padding: 20px 2px 0;
     }
 
-    .behance-card h3 {
-      font-size: 19px;
-      color: var(--text);
+    .project-info h3 {
       margin-bottom: 6px;
+      font: 700 21px "Manrope", sans-serif;
     }
 
-    .behance-card p {
+    .project-info p {
+      max-width: 430px;
       color: var(--muted);
-      font-size: 15px;
-      max-width: 620px;
+      font-size: 13px;
     }
 
-    .contact-box p {
+    .project-number {
       color: var(--muted);
-      font-size: 15px;
-      margin-bottom: 16px;
+      font: 12px "DM Mono", monospace;
     }
 
-    .contact-meta {
-      color: var(--text);
-      font-size: 14px;
-      margin-bottom: 18px;
+    .tags {
       display: flex;
       flex-wrap: wrap;
-      gap: 18px;
+      gap: 7px;
+      margin-top: 14px;
     }
+
+    .tag {
+      padding: 6px 10px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: white;
+      color: #555;
+      font-size: 11px;
+    }
+
+    /* Process */
+
+    .process-grid {
+      display: grid;
+      grid-template-columns: repeat(4,1fr);
+      gap: 12px;
+    }
+
+    .process-card {
+      min-height: 180px;
+      padding: 22px;
+      background: white;
+      border: 1px solid var(--line);
+      border-radius: 17px;
+    }
+
+    .process-card span {
+      color: var(--accent);
+      font: 12px "DM Mono", monospace;
+    }
+
+    .process-card h3 {
+      margin: 30px 0 8px;
+      font: 700 18px "Manrope", sans-serif;
+    }
+
+    .process-card p {
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    /* Skills */
+
+    .skills-wrap {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+    }
+
+    .skills-wrap h3 {
+      margin-bottom: 18px;
+      font: 700 20px "Manrope", sans-serif;
+    }
+
+    .skill-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+    }
+
+    .skill {
+      padding: 10px 14px;
+      background: white;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      font-size: 13px;
+    }
+
+    .skill-note {
+      margin-top: 18px;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    /* Contact */
+
+    .contact-panel {
+      display: flex;
+      justify-content: space-between;
+      align-items: end;
+      gap: 35px;
+      padding: 55px;
+      background: var(--ink);
+      color: white;
+      border-radius: 26px;
+    }
+
+    .contact-panel h2 {
+      max-width: 620px;
+      margin-bottom: 18px;
+    }
+
+    .contact-panel p {
+      max-width: 460px;
+      color: #b9b9b2;
+      font-size: 14px;
+    }
+
+    .contact-panel .section-kicker { color: #b9b9b2; }
+    .contact-panel .button { background: white; color: var(--ink); white-space: nowrap; }
 
     footer {
-      text-align: center;
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 30px 0 40px;
       color: var(--muted);
-      font-size: 14px;
-      padding: 36px 20px 44px;
-      border-top: 1px solid var(--border);
-      margin-top: 32px;
+      font-size: 11px;
     }
 
-    @media (max-width: 780px) {
-      .hero-box {
-        grid-template-columns: 1fr;
-        text-align: center;
-        padding: 28px 20px;
+    .footer-links { display: flex; gap: 18px; }
+
+    .footer-links a:hover { color: var(--accent); }
+
+    /* Animations */
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: .65s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: none;
+    }
+
+    /* Responsive */
+
+    @media(max-width:800px) {
+      .hero { padding: 75px 0 60px; }
+      .hero-bottom, .section-head, .contact-panel {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+      .about-grid, .skills-wrap { grid-template-columns: 1fr; gap: 30px; }
+      .process-grid { grid-template-columns: repeat(2,1fr); }
+    }
+
+    @media(max-width:600px) {
+      .shell { width: calc(100% - 32px); }
+      .nav { min-height: 66px; }
+      .menu-toggle { display: block; }
+      .nav-cta { display: none; }
+
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 66px;
+        left: 16px;
+        right: 16px;
+        padding: 20px;
+        background: white;
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        flex-direction: column;
+        gap: 16px;
       }
 
-      .btns {
-        justify-content: center;
+      .nav-links.open { display: flex; }
+
+      h1 {
+        font-size: clamp(45px, 13vw, 68px);
+        letter-spacing: -3px;
       }
 
-      .avatar-img {
-        width: 200px;
-        height: 235px;
-      }
+      .hero-copy { font-size: 15px; }
+      .hero-actions { width: 100%; }
+      .hero-actions .button { flex: 1; }
 
-      .contact-meta {
-        justify-content: center;
-      }
+      .section { padding: 60px 0; }
+      .projects { grid-template-columns: 1fr; }
+      .project-visual { min-height: 250px; }
+      .process-grid { grid-template-columns: 1fr 1fr; }
+      .process-card { padding: 17px; min-height: 160px; }
+      .contact-panel { padding: 30px; }
+      footer { flex-direction: column; }
+    }
+
+    @media(prefers-reduced-motion:reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition-duration: .01ms !important; }
+      .reveal { opacity: 1; transform: none; }
     }
   </style>
 </head>
+
 <body>
-  <header>
-    <div class="nav-wrap">
-      <a class="brand" href="#">Mohammad Hussam<span>.</span></a>
-      <nav>
-        <a href="#about">About</a>
-        <a href="#work">Work</a>
-        <a href="#behance">Behance</a>
-        <a href="#contact">Contact</a>
-      </nav>
+
+<header class="topbar">
+  <div class="shell nav">
+    <a class="logo" href="#home">MH<span>.</span></a>
+
+    <button class="menu-toggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+
+    <nav class="nav-links" id="navLinks">
+      <a href="#about">About</a>
+      <a href="#work">Selected Work</a>
+      <a href="#process">Process</a>
+      <a href="#skills">Skills</a>
+      <a href="#contact">Contact</a>
+    </nav>
+
+    <a class="button primary nav-cta" href="mailto:muhammad.hussam.95@gmail.com">Let's Talk ↗</a>
+  </div>
+</header>
+
+<main id="home">
+
+  <!-- HERO -->
+
+  <section class="hero shell">
+    <div class="eyebrow">UI/UX DESIGNER · PRODUCT DESIGN</div>
+
+    <h1>Making complex products feel <span>simple.</span></h1>
+
+    <div class="hero-bottom">
+      <p class="hero-copy">
+        I'm Mohamed Hussam, a UI/UX Designer focused on thoughtful digital experiences,
+        B2B SaaS platforms, and web & mobile products. I turn complex workflows
+        into clear, useful experiences.
+      </p>
+
+      <div class="hero-actions">
+        <a class="button primary" href="#work">Explore My Work ↗</a>
+        <a class="button secondary" href="mailto:muhammad.hussam.95@gmail.com">Get in Touch</a>
+      </div>
     </div>
-  </header>
 
-  <main class="container">
-    <section class="hero">
-      <div class="hero-box">
+    <div class="availability">
+      <span class="dot"></span>
+      Based in Egypt · Open to design opportunities and collaborations
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+
+  <section class="section" id="about">
+    <div class="shell">
+
+      <div class="section-head reveal">
         <div>
-          <span class="tag">UX &amp; PRODUCT PORTFOLIO</span>
-          <h1>Mohammad Hussam</h1>
-          <p class="hero-desc">
-            Designing clear user journeys, practical service flows, and structured digital product experiences that simplify decision-making.
-          </p>
-          <div class="btns">
-            <a class="btn btn-wa" href="https://wa.me/201002646144" target="_blank" rel="noopener noreferrer">WhatsApp</a>
-            <a class="btn btn-main" href="mailto:muhammad.hussam.95@gmail.com">Email Me</a>
-            <a class="btn btn-be" href="https://www.behance.net/MohammadHossam95" target="_blank" rel="noopener noreferrer">Behance Portfolio</a>
-          </div>
+          <div class="section-kicker">01 / A Little About Me</div>
+          <h2>Design with purpose.<br>Details with intention.</h2>
         </div>
-        <div class="avatar-wrap">
-          <img class="avatar-img" src="./profile.jpg" alt="Mohammad Hussam portrait" />
-        </div>
-      </div>
-    </section>
 
-    <section id="about" class="block">
-      <h2 class="section-title">About Me</h2>
-      <div class="card">
-        <p class="about-text">
-          I focus on turning operational workflows and multi-step user decisions into clear, intuitive digital experiences. My work bridges UX structure, service role clarity, and transparent pricing feedback.
+        <p class="section-intro">
+          I care about how a product works, not just how it looks.
+          My focus is creating experiences that make sense to users
+          and support real business needs.
         </p>
-        <div class="info-grid">
-          <div class="info-item">
-            <span class="info-label">Name</span>
-            <span class="info-value">Mohammad Hussam</span>
-          </div>
-          <div class="info-item">
-            <span class="info-label">Focus</span>
-            <span class="info-value">UX / Product &amp; Service Flows</span>
-          </div>
-          <div class="info-item">
-            <span class="info-label">Location</span>
-            <span class="info-value">Egypt</span>
-          </div>
-        </div>
       </div>
-    </section>
 
-    <section id="work" class="block">
-      <h2 class="section-title">Selected Work</h2>
-      <div class="cards-grid">
-        <article class="card">
-          <h3>Eye Care Egypt — Service &amp; Role Mapping</h3>
-          <p>Structured specialist roles—including Optometrist, Optical Consultant, and Home Visit Specialist—around services such as Home Eye Examination and Frame Consultation.</p>
-        </article>
-        <article class="card">
-          <h3>Bundle &amp; Package Pricing Clarity</h3>
-          <p>Defined transparent pricing impact logic when combining or adjusting services so users understand package value immediately.</p>
-        </article>
-        <article class="card">
-          <h3>Portfolio &amp; Visual Standards</h3>
-          <p>Established clean static web deployment with standardized 1920x800 PNG project cover formatting and clear documentation.</p>
-        </article>
-      </div>
-    </section>
-
-    <section id="behance" class="block">
-      <h2 class="section-title">Behance Portfolio</h2>
-      <div class="card behance-card">
+      <div class="about-grid reveal">
         <div>
-          <h3>Explore My Case Studies &amp; Visual Showcase</h3>
-          <p>
-            Browse my full portfolio on Behance to view UI/UX case studies, design flows, and visual projects.
+          <p class="about-lead">
+            I connect user needs, business goals, and product logic
+            to create interfaces that are clear, consistent, and practical.
+          </p>
+
+          <p class="about-copy">
+            My work includes mapping user flows, structuring information,
+            designing responsive interfaces, and building reusable UI patterns.
+            I collaborate with developers and stakeholders to help move ideas
+            from requirements to usable product experiences.
+          </p>
+
+          <p class="about-copy">
+            I'm especially interested in B2B SaaS products and operational
+            workflows where thoughtful UX can reduce friction and make
+            complex tasks easier.
           </p>
         </div>
-        <a class="btn btn-be" href="https://www.behance.net/MohammadHossam95" target="_blank" rel="noopener noreferrer">Open Behance</a>
-      </div>
-    </section>
 
-    <section id="contact" class="block">
-      <h2 class="section-title">Get in Touch</h2>
-      <div class="card contact-box">
-        <p>
-          Available for UX/product discussions, service flow improvements, and portfolio collaborations.
+        <div class="facts">
+          <div class="fact"><small>Role</small><strong>UI/UX Designer</strong></div>
+          <div class="fact"><small>Focus</small><strong>Product & UX Design</strong></div>
+          <div class="fact"><small>Products</small><strong>Web & Mobile</strong></div>
+          <div class="fact"><small>Specialty</small><strong>B2B SaaS</strong></div>
+          <div class="fact"><small>Location</small><strong>Egypt</strong></div>
+          <div class="fact"><small>Approach</small><strong>Research to Handoff</strong></div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- SELECTED WORK -->
+
+  <section class="section" id="work">
+    <div class="shell">
+
+      <div class="section-head reveal">
+        <div>
+          <div class="section-kicker">02 / Selected Work</div>
+          <h2>Products & experiences.</h2>
+        </div>
+
+        <p class="section-intro">
+          A selection of product design work and concept projects.
+          Detailed case studies and final screens can be added
+          as each project is prepared for presentation.
         </p>
-        <div class="contact-meta">
-          <span><strong>Email:</strong> muhammad.hussam.95@gmail.com</span>
-          <span><strong>WhatsApp:</strong> +20 100 264 6144</span>
-        </div>
-        <div class="btns">
-          <a class="btn btn-wa" href="https://wa.me/201002646144" target="_blank" rel="noopener noreferrer">Chat on WhatsApp</a>
-          <a class="btn btn-main" href="mailto:muhammad.hussam.95@gmail.com">Send Email</a>
-          <a class="btn btn-outline" href="https://www.linkedin.com/in/muhammad-hussam-5a37b4193/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-          <a class="btn btn-be" href="https://www.behance.net/MohammadHossam95" target="_blank" rel="noopener noreferrer">Behance</a>
-        </div>
       </div>
-    </section>
-  </main>
 
-  <footer>
-    © <span id="year"></span> Mohammad Hussam. All rights reserved.
-  </footer>
+      <div class="projects">
 
-  <script>
-    document.getElementById("year").textContent = new Date().getFullYear();
-  </script>
+        <article class="project reveal">
+          <div class="project-visual">
+            <span class="visual-label">01 — B2B SaaS / Booking</span>
+            <div class="mock-window">
+              <div class="mock-top"><i></i><i></i><i></i></div>
+              <div class="mock-body">
+                <div class="mock-side">
+                  <div class="mock-line short"></div>
+                  <div class="mock-line"></div>
+                  <div class="mock-line short"></div>
+                  <div class="mock-line"></div>
+                </div>
+                <div class="mock-panel">
+                  <div class="mock-tile"></div><div class="mock-tile"></div>
+                  <div class="mock-tile"></div><div class="mock-tile"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="project-info">
+            <div>
+              <h3>BookLNK</h3>
+              <p>B2B SaaS booking platform — designing business workflows across bookings, calendars, services, staff, resources, customers, and payments.</p>
+              <div class="tags">
+                <span class="tag">Product Design</span>
+                <span class="tag">B2B SaaS</span>
+                <span class="tag">Web & Mobile</span>
+              </div>
+            </div>
+            <span class="project-number">01</span>
+          </div>
+        </article>
+
+        <article class="project reveal">
+          <div class="project-visual">
+            <span class="visual-label">02 — Home Services / Concept</span>
+            <div class="mock-window">
+              <div class="mock-top"><i></i><i></i><i></i></div>
+              <div class="mock-body">
+                <div class="mock-side">
+                  <div class="mock-line short"></div>
+                  <div class="mock-line"></div>
+                  <div class="mock-line"></div>
+                </div>
+                <div class="mock-panel">
+                  <div class="mock-tile"></div><div class="mock-tile"></div>
+                  <div class="mock-tile"></div><div class="mock-tile"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="project-info">
+            <div>
+              <h3>ClimaTech</h3>
+              <p>Home AC maintenance experience focused on service requests, technician follow-up, and appointment tracking.</p>
+              <div class="tags">
+                <span class="tag">UX Design</span>
+                <span class="tag">Service Flow</span>
+                <span class="tag">Mobile App</span>
+              </div>
+            </div>
+            <span class="project-number">02</span>
+          </div>
+        </article>
+
+        <article class="project reveal">
+          <div class="project-visual">
+            <span class="visual-label">03 — E-commerce / Concept</span>
+            <div class="mock-window">
+              <div class="mock-top"><i></i><i></i><i></i></div>
+              <div class="mock-body">
+                <div class="mock-side">
+                  <div class="mock-line short"></div>
+                  <div class="mock-line"></div>
+                  <div class="mock-line short"></div>
+                </div>
+                <div class="mock-panel">
+                  <div class="mock-tile"></div><div class="mock-tile"></div>
+                  <div class="mock-tile"></div><div class="mock-tile"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="project-info">
+            <div>
+              <h3>Sweetcraft</h3>
+              <p>Custom cake ordering experience with cake size selection, order customization, and live order tracking.</p>
+              <div class="tags">
+                <span class="tag">E-commerce UX</span>
+                <span class="tag">Ordering Flow</span>
+                <span class="tag">Tracking</span>
+              </div>
+            </div>
+            <span class="project-number">03</span>
+          </div>
+        </article>
+
+        <article class="project reveal">
+          <div class="project-visual">
+            <span class="visual-label">04 — Design Systems / Ongoing</span>
+            <div class="mock-window">
+              <div class="mock-top"><i></i><i></i><i></i></div>
+              <div class="mock-body">
+                <div class="mock-side">
+                  <div class="mock-line short"></div>
+                  <div class="mock-line"></div>
+                  <div class="mock-line short"></div>
+                </div>
+                <div class="mock-panel">
+                  <div class="mock-tile"></div><div class="mock-tile"></div>
+                  <div class="mock-tile"></div><div class="mock-tile"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="project-info">
+            <div>
+              <h3>Design Systems & UI Patterns</h3>
+              <p>Reusable components, interface consistency, responsive patterns, and developer-ready design specifications.</p>
+              <div class="tags">
+                <span class="tag">UI Systems</span>
+                <span class="tag">Components</span>
+                <span class="tag">Handoff</span>
+              </div>
+            </div>
+            <span class="project-number">04</span>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- PROCESS -->
+
+  <section class="section" id="process">
+    <div class="shell">
+
+      <div class="section-head reveal">
+        <div>
+          <div class="section-kicker">03 / How I Work</div>
+          <h2>From the problem<br>to the product.</h2>
+        </div>
+
+        <p class="section-intro">
+          A structured, collaborative process that keeps the user,
+          business requirements, and implementation aligned.
+        </p>
+      </div>
+
+      <div class="process-grid reveal">
+        <article class="process-card">
+          <span>01</span>
+          <h3>Understand</h3>
+          <p>Clarify goals, users, requirements, constraints, and the real problem to solve.</p>
+        </article>
+
+        <article class="process-card">
+          <span>02</span>
+          <h3>Structure</h3>
+          <p>Organize information, map user journeys, and define clear interaction flows.</p>
+        </article>
+
+        <article class="process-card">
+          <span>03</span>
+          <h3>Design</h3>
+          <p>Create wireframes, responsive UI, reusable components, and prototypes.</p>
+        </article>
+
+        <article class="process-card">
+          <span>04</span>
+          <h3>Collaborate</h3>
+          <p>Prepare developer handoff, review implementation, and refine the experience.</p>
+        </article>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+
+  <section class="section" id="skills">
+    <div class="shell">
+
+      <div class="section-head reveal">
+        <div>
+          <div class="section-kicker">04 / Toolkit</div>
+          <h2>Skills & tools.</h2>
+        </div>
+
+        <p class="section-intro">
+          A practical toolkit for product thinking, interface design,
+          prototyping, collaboration, and handoff.
+        </p>
+      </div>
+
+      <div class="skills-wrap reveal">
+
+        <div>
+          <h3>Design Capabilities</h3>
+          <div class="skill-list">
+            <span class="skill">User Flows</span>
+            <span class="skill">Information Architecture</span>
+            <span class="skill">Wireframing</span>
+            <span class="skill">UI Design</span>
+            <span class="skill">Prototyping</span>
+            <span class="skill">Responsive Design</span>
+            <span class="skill">Design Systems</span>
+            <span class="skill">Usability Thinking</span>
+            <span class="skill">Developer Handoff</span>
+          </div>
+        </div>
+
+        <div>
+          <h3>Tools & Workflow</h3>
+          <div class="skill-list">
+            <span class="skill">Figma</span>
+            <span class="skill">Miro</span>
+            <span class="skill">Figma Make</span>
+            <span class="skill">Figma Agent</span>
+            <span class="skill">Google Stitch</span>
+            <span class="skill">Claude</span>
+            <span class="skill">GitHub</span>
+          </div>
+
+          <p class="skill-note">
+            Tools are part of the workflow; clear product decisions
+            and usable experiences remain the focus.
+          </p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+
+  <section class="section" id="contact">
+    <div class="shell">
+      <div class="contact-panel reveal">
+
+        <div>
+          <div class="section-kicker">05 / Contact</div>
+          <h2>Have a product challenge in mind?</h2>
+          <p>Let's talk about your product, user experience, or next design opportunity.</p>
+        </div>
+
+        <a class="button" href="mailto:muhammad.hussam.95@gmail.com">
+          Start a Conversation ↗
+        </a>
+
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="shell">
+  <span>© <span id="year"></span> Mohamed Hussam. Designed with intention.</span>
+
+  <div class="footer-links">
+    <a href="https://www.linkedin.com/in/muhammad-hussam-5a37b4193/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+    <a href="https://www.behance.net/MohammadHossam95" target="_blank" rel="noopener noreferrer">Behance ↗</a>
+    <a href="https://wa.me/201002646144" target="_blank" rel="noopener noreferrer">WhatsApp ↗</a>
+  </div>
+</footer>
+
+<script>
+  document.getElementById("year").textContent = new Date().getFullYear();
+
+  const menuButton = document.querySelector(".menu-toggle");
+  const navLinks = document.getElementById("navLinks");
+
+  menuButton.addEventListener("click", () => {
+    const isOpen = navLinks.classList.toggle("open");
+    menuButton.setAttribute("aria-expanded", String(isOpen));
+  });
+
+  navLinks.querySelectorAll("a").forEach(link => {
+    link.addEventListener("click", () => {
+      navLinks.classList.remove("open");
+      menuButton.setAttribute("aria-expanded", "false");
+    });
+  });
+
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("visible");
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+
+  document.querySelectorAll(".reveal").forEach(element => {
+    observer.observe(element);
+  });
+</script>
+
 </body>
 </html>
