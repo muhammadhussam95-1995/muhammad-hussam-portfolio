@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -480,13 +479,36 @@
     }
 
     .contact-panel p {
-      max-width: 460px;
+      max-width: 480px;
       color: #b9b9b2;
       font-size: 14px;
     }
 
     .contact-panel .section-kicker { color: #b9b9b2; }
-    .contact-panel .button { background: white; color: var(--ink); white-space: nowrap; }
+
+    .contact-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: flex-end;
+    }
+
+    .contact-btn {
+      background: white;
+      color: var(--ink);
+      white-space: nowrap;
+    }
+
+    .contact-btn-ghost {
+      background: rgba(255, 255, 255, 0.08);
+      color: white;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      white-space: nowrap;
+    }
+
+    .contact-btn-ghost:hover {
+      background: rgba(255, 255, 255, 0.16);
+    }
 
     footer {
       display: flex;
@@ -497,7 +519,7 @@
       font-size: 11px;
     }
 
-    .footer-links { display: flex; gap: 18px; }
+    .footer-links { display: flex; gap: 18px; flex-wrap: wrap; }
 
     .footer-links a:hover { color: var(--accent); }
 
@@ -522,6 +544,7 @@
         align-items: flex-start;
         flex-direction: column;
       }
+      .contact-actions { justify-content: flex-start; }
       .about-grid, .skills-wrap { grid-template-columns: 1fr; gap: 30px; }
       .process-grid { grid-template-columns: repeat(2,1fr); }
     }
@@ -612,7 +635,7 @@
 
       <div class="hero-actions">
         <a class="button primary" href="#work">Explore My Work ↗</a>
-        <a class="button secondary" href="mailto:muhammad.hussam.95@gmail.com">Get in Touch</a>
+        <a class="button secondary" href="https://wa.me/201002646144" target="_blank" rel="noopener noreferrer">WhatsApp</a>
       </div>
     </div>
 
@@ -942,12 +965,23 @@
         <div>
           <div class="section-kicker">05 / Contact</div>
           <h2>Have a product challenge in mind?</h2>
-          <p>Let's talk about your product, user experience, or next design opportunity.</p>
+          <p>Reach out via email, WhatsApp, LinkedIn, or explore my case studies on Behance.</p>
         </div>
 
-        <a class="button" href="mailto:muhammad.hussam.95@gmail.com">
-          Start a Conversation ↗
-        </a>
+        <div class="contact-actions">
+          <a class="button contact-btn" href="mailto:muhammad.hussam.95@gmail.com">
+            Email ↗
+          </a>
+          <a class="button contact-btn-ghost" href="https://wa.me/201002646144" target="_blank" rel="noopener noreferrer">
+            WhatsApp ↗
+          </a>
+          <a class="button contact-btn-ghost" href="https://www.linkedin.com/in/muhammad-hussam-5a37b4193/" target="_blank" rel="noopener noreferrer">
+            LinkedIn ↗
+          </a>
+          <a class="button contact-btn-ghost" href="https://www.behance.net/MohammadHossam95" target="_blank" rel="noopener noreferrer">
+            Behance ↗
+          </a>
+        </div>
 
       </div>
     </div>
@@ -959,9 +993,10 @@
   <span>© <span id="year"></span> Mohamed Hussam. Designed with intention.</span>
 
   <div class="footer-links">
+    <a href="mailto:muhammad.hussam.95@gmail.com">Email ↗</a>
+    <a href="https://wa.me/201002646144" target="_blank" rel="noopener noreferrer">WhatsApp ↗</a>
     <a href="https://www.linkedin.com/in/muhammad-hussam-5a37b4193/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
     <a href="https://www.behance.net/MohammadHossam95" target="_blank" rel="noopener noreferrer">Behance ↗</a>
-    <a href="https://wa.me/201002646144" target="_blank" rel="noopener noreferrer">WhatsApp ↗</a>
   </div>
 </footer>
 
