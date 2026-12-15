@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>محمد حسام | Mohammad Hussam</title>
+  <style>
+    :root {
+      --bg: #0b1120;
+      --surface: #111827;
+      --card: #162033;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --border: rgba(255, 255, 255, 0.09);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.75;
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(11, 17, 32, 0.88);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-wrap {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      font-weight: 700;
+      font-size: 18px;
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    .brand span {
+      color: var(--accent);
+    }
+
+    nav {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    nav a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 500;
+      transition: color 0.2s ease;
+    }
+
+    nav a:hover {
+      color: var(--accent);
+    }
+
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 64px 0 44px;
+    }
+
+    .hero-box {
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.12), rgba(22, 32, 51, 0.95));
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 40px 30px;
+    }
+
+    .tag {
+      display: inline-block;
+      background: rgba(56, 189, 248, 0.15);
+      color: var(--accent);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      margin-bottom: 14px;
+    }
+
+    h1 {
+      font-size: clamp(30px, 5vw, 44px);
+      line-height: 1.25;
+      margin-bottom: 12px;
+    }
+
+    .hero-desc {
+      color: var(--muted);
+      font-size: 17px;
+      max-width: 680px;
+      margin-bottom: 24px;
+    }
+
+    .btns {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      text-decoration: none;
+      padding: 11px 20px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 600;
+      transition: 0.2s ease;
+    }
+
+    .btn-main {
+      background: var(--accent);
+      color: #06101e;
+    }
+
+    .btn-main:hover {
+      background: #7dd3fc;
+    }
+
+    .btn-outline {
+      color: var(--text);
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.02);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    /* Sections */
+    section.block {
+      padding: 28px 0;
+    }
+
+    .section-title {
+      font-size: 24px;
+      margin-bottom: 16px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 24px;
+    }
+
+    .about-text {
+      color: var(--muted);
+      font-size: 16px;
+      margin-bottom: 18px;
+    }
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 14px;
+    }
+
+    .info-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+    }
+
+    .info-label {
+      display: block;
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .info-value {
+      font-weight: 600;
+      font-size: 15px;
+    }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 18px;
+    }
+
+    .cards-grid h3 {
+      font-size: 18px;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+
+    .cards-grid p {
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    .contact-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 14px;
+      padding: 36px 20px 44px;
+      border-top: 1px solid var(--border);
+      margin-top: 32px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav-wrap">
+      <a class="brand" href="#">محمد حسام <span>•</span></a>
+      <nav>
+        <a href="#about">عني</a>
+        <a href="#work">أعمالي</a>
+        <a href="#contact">تواصل معي</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="hero-box">
+        <span class="tag">ملف تعريفي شخصي</span>
+        <h1>محمد حسام — Mohammad Hussam</h1>
+        <p class="hero-desc">
+          أعمل على تصميم تجارب مستخدم واضحة وعملية، وتحسين تدفقات المنتجات الرقمية، وبناء حلول تركز على وضوح القرار وسهولة الاستخدام.
+        </p>
+        <div class="btns">
+          <a class="btn btn-main" href="#about">تعرف عليّ أكثر</a>
+          <a class="btn btn-outline" href="#contact">تواصل معي</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="about" class="block">
+      <h2 class="section-title">تفاصيل عني</h2>
+      <div class="card">
+        <p class="about-text">
+          أهتم بتحويل الأفكار والعمليات المعقدة إلى تجارب بسيطة ومفهومة للمستخدم النهائي وفريق العمل. أركز على مراجعة التفاصيل التشغيلية، وتجربة الحجز والتسعير، وتقديم حلول منظمة وقابلة للتطبيق.
+        </p>
+        <div class="info-grid">
+          <div class="info-item">
+            <span class="info-label">الاسم</span>
+            <span class="info-value">محمد حسام (Mohammad Hussam)</span>
+          </div>
+          <div class="info-item">
+            <span class="info-label">المجال</span>
+            <span class="info-value">UX / Product & Digital Solutions</span>
+          </div>
+          <div class="info-item">
+            <span class="info-label">الموقع</span>
+            <span class="info-value">مصر</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="work" class="block">
+      <h2 class="section-title">أبرز ما أعمل عليه</h2>
+      <div class="cards-grid">
+        <article class="card">
+          <h3>تحسين تجربة الحجز والتسعير</h3>
+          <p>مراجعة تدفق الخدمات والباكدجات وتوضيح أثر التعديلات لتقليل اللبس وتحسين وضوح الواجهة.</p>
+        </article>
+        <article class="card">
+          <h3>هيكلة المحتوى والواجهات</h3>
+          <p>تنظيم الصفحات والمعلومات بحيث يصل المستخدم للمعلومة الأساسية بسرعة وسلاسة.</p>
+        </article>
+        <article class="card">
+          <h3>التوثيق وصياغة المتطلبات</h3>
+          <p>تحويل الملاحظات والسيناريوهات العملية إلى نقاط واضحة يسهل على فرق العمل تنفيذها.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="contact" class="block">
+      <h2 class="section-title">تواصل معي</h2>
+      <div class="card">
+        <p class="about-text" style="margin-bottom: 8px;">
+          يمكنك الاطلاع على حسابي على GitHub أو تعديل هذا القسم لإضافة بريدك الإلكتروني وحساباتك الأخرى.
+        </p>
+        <div class="contact-links">
+          <a class="btn btn-main" href="https://github.com/mohamedhussam-art" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a class="btn btn-outline" href="mailto:your-email@example.com">البريد الإلكتروني</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    © <span id="year"></span> محمد حسام — جميع الحقوق محفوظة
+  </footer>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
