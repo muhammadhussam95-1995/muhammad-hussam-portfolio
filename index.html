@@ -827,13 +827,29 @@
 
     .reveal {
       opacity: 0;
-      transform: translateY(18px);
-      transition: opacity .65s ease, transform .65s ease;
+      transform: translate3d(0, 24px, 0);
+      transition:
+        opacity .75s cubic-bezier(.22, 1, .36, 1),
+        transform .75s cubic-bezier(.22, 1, .36, 1);
+      will-change: opacity, transform;
+    }
+
+    .reveal.reveal-left {
+      transform: translate3d(-34px, 0, 0);
+    }
+
+    .reveal.reveal-right {
+      transform: translate3d(34px, 0, 0);
+    }
+
+    .reveal.reveal-up {
+      transform: translate3d(0, 24px, 0);
     }
 
     .reveal.visible {
       opacity: 1;
-      transform: translateY(0);
+      transform: translate3d(0, 0, 0);
+      will-change: auto;
     }
 
     .skip-link {
@@ -1443,6 +1459,17 @@
 
     const revealElements = document.querySelectorAll(".reveal");
 
+    // Keep the existing layout and content; only assign subtle entrance directions.
+    revealElements.forEach((el) => {
+      if (el.matches(".about-grid > div:first-child, .featured-project, .project-card:nth-child(odd), .process-item:nth-child(odd), .skills-layout > .skill-group:first-child")) {
+        el.classList.add("reveal-left");
+      } else if (el.matches(".about-grid > div:last-child, .project-card:nth-child(even), .process-item:nth-child(even), .skills-layout > .skill-group:last-child")) {
+        el.classList.add("reveal-right");
+      } else {
+        el.classList.add("reveal-up");
+      }
+    });
+
     if ("IntersectionObserver" in window) {
       const observer = new IntersectionObserver(
         (entries) => {
@@ -1453,10 +1480,19 @@
             }
           });
         },
-        { threshold: 0.1 }
+        {
+          threshold: 0.12,
+          rootMargin: "0px 0px -45px 0px"
+        }
       );
 
-      revealElements.forEach((el) => observer.observe(el));
+      revealElements.forEach((el, index) => {
+        // A restrained stagger makes grouped cards and rows feel more natural.
+        if (el.matches(".project-card, .process-item")) {
+          el.style.transitionDelay = `${(index % 3) * 90}ms`;
+        }
+        observer.observe(el);
+      });
     } else {
       revealElements.forEach((el) => el.classList.add("visible"));
     }
