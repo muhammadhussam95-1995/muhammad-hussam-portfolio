@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -181,10 +182,10 @@
       font-size: 20px;
     }
 
-    /* Hero - refined spacing */
+    /* Hero */
 
     .hero {
-      min-height: 690px;
+      min-height: 740px;
       padding: 132px 0 82px;
       display: flex;
       align-items: center;
@@ -195,13 +196,13 @@
     .hero::after {
       content: "";
       position: absolute;
-      width: 400px;
-      height: 400px;
+      width: 460px;
+      height: 460px;
       right: -180px;
       top: 100px;
       border-radius: 50%;
-      background: rgba(111,83,255,.09);
-      filter: blur(100px);
+      background: rgba(111,83,255,.10);
+      filter: blur(110px);
       pointer-events: none;
     }
 
@@ -233,40 +234,69 @@
       flex-shrink: 0;
     }
 
-    .hero .eyebrow { margin-bottom: 18px; }
+    .hero .eyebrow { margin-bottom: 24px; }
+
+    /* New two-column hero layout */
 
     .hero-title-row {
-      display: flex;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 340px;
       align-items: center;
-      justify-content: space-between;
-      gap: 44px;
+      gap: 65px;
     }
 
     .hero h1 {
       font-family: "Manrope", sans-serif;
-      font-size: clamp(58px, 8.1vw, 104px);
-      line-height: .98;
+      font-size: clamp(58px, 7.2vw, 94px);
+      line-height: .99;
       letter-spacing: -.085em;
       font-weight: 800;
-      max-width: 790px;
+      max-width: 760px;
     }
 
     .hero h1 .accent { color: var(--accent-bright); }
 
+    .hero-portrait {
+      position: relative;
+      width: 100%;
+      max-width: 340px;
+      aspect-ratio: 4 / 5;
+      justify-self: end;
+      border-radius: 22px;
+      padding: 1px;
+      background: linear-gradient(
+        145deg,
+        rgba(169,156,255,.75),
+        rgba(136,117,255,.12) 45%,
+        rgba(255,255,255,.08)
+      );
+      box-shadow:
+        0 0 0 8px rgba(136,117,255,.045),
+        0 25px 65px rgba(0,0,0,.42);
+    }
+
+    .hero-portrait::before {
+      content: "";
+      position: absolute;
+      inset: 12% -12% -8% 12%;
+      background: rgba(112,83,255,.24);
+      filter: blur(65px);
+      z-index: -1;
+      pointer-events: none;
+    }
+
     .hero-avatar {
-      width: 228px;
-      height: 228px;
-      border-radius: 50%;
+      display: block;
+      width: 100%;
+      height: 100%;
       object-fit: cover;
       object-position: center top;
-      border: 2px solid rgba(169, 156, 255, .45);
+      border-radius: 21px;
       background: var(--surface);
-      box-shadow: 0 0 0 9px rgba(136, 117, 255, .08), 0 20px 48px rgba(0, 0, 0, .5);
-      flex-shrink: 0;
     }
 
     .hero-bottom {
-      margin-top: 30px;
+      margin-top: 34px;
       display: flex;
       align-items: flex-end;
       justify-content: space-between;
@@ -275,7 +305,7 @@
 
     .hero-description {
       color: var(--muted);
-      max-width: 470px;
+      max-width: 520px;
       font-size: 14px;
       line-height: 1.8;
     }
@@ -447,7 +477,7 @@
     .featured-content {
       position: relative;
       z-index: 1;
-      max-width: 700px;
+      max-width: 760px;
     }
 
     .project-topline {
@@ -482,8 +512,8 @@
     .featured-project .project-description {
       color: #b3b1c0;
       font-size: 14px;
-      max-width: 570px;
-      line-height: 1.85;
+      max-width: 660px;
+      line-height: 1.9;
     }
 
     .project-tags {
@@ -631,7 +661,7 @@
       line-height: 1.8;
     }
 
-    /* Skills */
+    /* Skills & Tools */
 
     .skills-layout {
       display: grid;
@@ -700,6 +730,7 @@
       color: var(--text);
       font-size: 13px;
       font-weight: 500;
+      line-height: 1.9;
     }
 
     /* Contact */
@@ -827,20 +858,46 @@
 
     @media (max-width: 900px) {
       .nav-links { gap: 20px; }
+
       .about-grid { gap: 48px; }
+
       .project-grid { grid-template-columns: 1fr 1fr; }
+
       .project-card:last-child { grid-column: 1 / -1; }
+
       .skills-layout { gap: 38px; }
-      .hero-bottom { align-items: flex-start; flex-direction: column; }
+
+      .hero {
+        min-height: auto;
+        padding: 125px 0 85px;
+      }
+
+      .hero-title-row {
+        grid-template-columns: minmax(0, 1fr) 245px;
+        gap: 35px;
+      }
+
+      .hero h1 {
+        font-size: clamp(52px, 7.2vw, 72px);
+      }
+
+      .hero-portrait {
+        max-width: 245px;
+      }
+
+      .hero-bottom {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
       .hero-meta { white-space: normal; }
-      .hero-title-row { gap: 28px; }
-      .hero-avatar { width: 164px; height: 164px; }
     }
 
     /* Mobile */
 
     @media (max-width: 680px) {
       .container { width: min(100% - 40px, var(--container)); }
+
       .section { padding: 78px 0; }
 
       .section-heading {
@@ -851,6 +908,7 @@
       .section-heading > p { margin-top: 16px; }
 
       .nav-inner { min-height: 64px; }
+
       .menu-toggle { display: block; }
 
       .nav-links {
@@ -883,7 +941,7 @@
 
       .hero {
         min-height: auto;
-        padding: 116px 0 78px;
+        padding: 112px 0 78px;
       }
 
       .availability {
@@ -892,26 +950,32 @@
         max-width: 100%;
       }
 
-      .hero .eyebrow { margin-bottom: 14px; }
+      .hero .eyebrow { margin-bottom: 20px; }
 
       .hero-title-row {
-        flex-direction: column-reverse;
+        display: flex;
+        flex-direction: column;
         align-items: flex-start;
-        gap: 20px;
+        gap: 25px;
       }
 
-      .hero-avatar {
-        width: 116px;
-        height: 116px;
+      .hero-portrait {
+        width: 155px;
+        max-width: 155px;
+        aspect-ratio: 4 / 5;
+        align-self: flex-start;
+        border-radius: 16px;
       }
+
+      .hero-avatar { border-radius: 15px; }
 
       .hero h1 {
-        font-size: clamp(51px, 13.2vw, 76px);
+        font-size: clamp(49px, 12.5vw, 70px);
         line-height: 1;
       }
 
       .hero-bottom {
-        margin-top: 24px;
+        margin-top: 27px;
         gap: 18px;
       }
 
@@ -929,6 +993,7 @@
       }
 
       .hero-meta { font-size: 9px; }
+
       .hero-scroll { display: none; }
 
       .about-grid {
@@ -941,6 +1006,7 @@
       }
 
       .featured-project { padding: 27px 23px; }
+
       .featured-project::after {
         right: 0;
         top: 0;
@@ -948,11 +1014,15 @@
       }
 
       .project-topline { margin-bottom: 40px; }
+
       .featured-project h3 { font-size: 52px; }
+
       .featured-project .project-description { font-size: 13px; }
 
       .project-grid { grid-template-columns: 1fr; }
+
       .project-card:last-child { grid-column: auto; }
+
       .project-card { min-height: 260px; }
 
       .work-footer {
@@ -968,6 +1038,7 @@
       }
 
       .process-item p { grid-column: 2; }
+
       .process-item h3 { font-size: 21px; }
 
       .skills-layout {
@@ -976,7 +1047,9 @@
       }
 
       .contact-section { padding: 65px 0; }
+
       .contact-panel { padding: 34px 23px; }
+
       .contact-panel h2 { font-size: 46px; }
 
       .footer-inner {
@@ -1045,17 +1118,23 @@
               <span class="accent">effortless.</span>
             </h1>
 
-            <img
-              class="hero-avatar"
-              src="https://raw.githubusercontent.com/muhammadhussam95-1995/muhammad-hussam-portfolio/7652f956e9d8807777d0052d62b23ecde1980533/profile.jpg"
-              alt="Mohamed Hussam — UI/UX and Product Designer"
-            >
+            <div class="hero-portrait">
+              <img
+                class="hero-avatar"
+                src="https://raw.githubusercontent.com/muhammadhussam95-1995/muhammad-hussam-portfolio/7652f956e9d8807777d0052d62b23ecde1980533/profile.jpg"
+                alt="Mohamed Hussam — UI/UX and Product Designer"
+                width="680"
+                height="850"
+                loading="eager"
+                fetchpriority="high"
+              >
+            </div>
           </div>
 
           <div class="hero-bottom reveal">
             <div>
               <p class="hero-description">
-                I'm <strong>Mohamed Hussam</strong>, a UI/UX Designer focused on thoughtful digital experiences, B2B SaaS platforms, and web & mobile products.
+                I'm <strong>Mohamed Hussam</strong>, a UI/UX Designer focused on thoughtful digital experiences, B2B SaaS platforms, and web & mobile products. I turn complex product requirements into clear, scalable, and user-friendly experiences.
               </p>
 
               <div class="hero-actions">
@@ -1134,13 +1213,15 @@
             <h3>BookLNK<span style="color:var(--accent-bright)">.</span></h3>
 
             <p class="project-description">
-              A B2B SaaS booking platform that helps businesses manage their services, staff, resources, customers, bookings, calendars, and payments — bringing complex operational workflows into one connected experience.
+              A B2B SaaS booking and business management platform designed to simplify complex day-to-day operations. BookLNK enables businesses to manage services, staff, resources, customers, bookings, calendars, and payments through one connected system. My design work focuses on translating operational requirements into clear user journeys and scalable experiences across web and mobile — including booking management, staff and resource scheduling, group bookings, service packages, calendar integrations, booking rules, and payment workflows.
             </p>
 
             <div class="project-tags">
               <span>Product Design</span>
-              <span>Complex Workflows</span>
               <span>B2B SaaS</span>
+              <span>Complex Workflows</span>
+              <span>Booking Management</span>
+              <span>Calendar & Scheduling</span>
               <span>Web & Mobile</span>
             </div>
 
@@ -1236,7 +1317,7 @@
       </div>
     </section>
 
-    <!-- SKILLS -->
+    <!-- SKILLS & TOOLS -->
     <section class="section" id="skills">
       <div class="container">
         <div class="section-heading reveal">
@@ -1244,37 +1325,60 @@
             <p class="eyebrow">04 / Skills & Tools</p>
             <h2>What I work with.</h2>
           </div>
-          <p>Design capabilities and tools that support my workflow from early thinking to developer handoff.</p>
+          <p>Design capabilities and modern tools that support my workflow — from understanding problems and shaping experiences to prototyping and developer handoff.</p>
         </div>
 
         <div class="skills-layout">
+
           <div class="skill-group reveal">
             <h3>Design Capabilities</h3>
             <p>Core areas I focus on when shaping digital products and user experiences.</p>
+
             <div class="skill-tags">
+              <span>User Research & Discovery</span>
               <span>User Flows</span>
               <span>Information Architecture</span>
               <span>Wireframing</span>
               <span>UI Design</span>
-              <span>Prototyping</span>
+              <span>Interactive Prototyping</span>
               <span>Responsive Design</span>
+              <span>Design Systems</span>
+              <span>Component Libraries</span>
+              <span>Usability & UX Improvement</span>
+              <span>Developer Handoff</span>
+              <span>Product Thinking</span>
             </div>
           </div>
 
           <div class="skill-group reveal">
             <h3>Tools & Workflow</h3>
-            <p>Tools I use for design, collaboration, and handoff.</p>
+            <p>Tools I use across design, AI-assisted workflows, collaboration, and handoff.</p>
+
             <div class="tool-categories">
+
               <div class="tool-row">
                 <p class="tool-row-label">Design & Prototyping</p>
-                <p>Figma</p>
+                <p>Figma · FigJam · Figma Make · Figma AI</p>
               </div>
+
               <div class="tool-row">
-                <p class="tool-row-label">Collaboration & Handoff</p>
-                <p>FigJam · Jira · GitHub</p>
+                <p class="tool-row-label">AI & Design Exploration</p>
+                <p>Claude · Google Stitch · Figma Agent</p>
               </div>
+
+              <div class="tool-row">
+                <p class="tool-row-label">Project Management & Collaboration</p>
+                <p>Jira · FigJam</p>
+              </div>
+
+              <div class="tool-row">
+                <p class="tool-row-label">Developer Handoff & Workflow</p>
+                <p>GitHub · Figma Dev Mode · Design Documentation</p>
+              </div>
+
             </div>
           </div>
+
         </div>
       </div>
     </section>
@@ -1328,9 +1432,17 @@
           menuToggle.setAttribute("aria-expanded", "false");
         });
       });
+
+      document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape") {
+          navLinks.classList.remove("open");
+          menuToggle.setAttribute("aria-expanded", "false");
+        }
+      });
     }
 
     const revealElements = document.querySelectorAll(".reveal");
+
     if ("IntersectionObserver" in window) {
       const observer = new IntersectionObserver(
         (entries) => {
@@ -1343,6 +1455,7 @@
         },
         { threshold: 0.1 }
       );
+
       revealElements.forEach((el) => observer.observe(el));
     } else {
       revealElements.forEach((el) => el.classList.add("visible"));
